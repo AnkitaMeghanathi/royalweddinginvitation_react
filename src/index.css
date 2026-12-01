@@ -1,0 +1,123 @@
+:root {
+  --cream-sky: #faf4e8;
+  --cream-warm: #f4ebd8;
+  --ivory: #fff9ef;
+  --champagne: #e8d6b5;
+  --royal-gold: #c6a15b;
+  --gold: #c6a15b;
+  --gold-soft: #e3c485;
+  --deep-maroon: #541526;
+  --burgundy: #541526;
+  --maroon: #721c2c;
+  --crimson: #8f222c;
+  --sandstone: #c9a77a;
+  --beige: #efe3cf;
+  --dark-brown: #35251e;
+  --brown: #35251e;
+  --muted-brown: #6c564a;
+  --hairline: rgba(198, 161, 91, 0.36);
+
+  --font-cinzel: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-hindi: 'Noto Serif Devanagari', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background-color: var(--cream-sky);
+  color: var(--brown);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lang-hi {
+  font-family: var(--font-hindi), var(--font-sans);
+}
+
+.lang-hi h1,
+.lang-hi h2,
+.lang-hi h3,
+.lang-hi .section-title {
+  font-family: var(--font-hindi), var(--font-display);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--burgundy);
+}
+
+@keyframes bellSway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+
+  50% {
+    transform: rotate(3.5deg);
+  }
+
+}
+
+@keyframes trunkGlow {
+  0%,
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

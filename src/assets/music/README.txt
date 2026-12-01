@@ -1,0 +1,1 @@
+Add a licensed or royalty-free instrumental MP3 at public/music/wedding-instrumental.mp3. Do not use copyrighted music without permission.\n
