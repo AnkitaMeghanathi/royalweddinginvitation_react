@@ -148,14 +148,17 @@ export const weddingData = {
   contactPhone: '+91 98765 43210',
   rsvpEndpoint: '',
 
+  loveStoryBackdrop: wideRoyalVenue,
   loveStory: [
     {
       id: 'first-meeting',
-      year: '2023',
-      image: palaceCorridor,
+      year: 'Chapter I · 2023',
+      backdrop: wideRoyalVenue,
+      leftImage: bridePortrait,
+      rightImage: groomPortrait,
       title: {
-        en: 'The First Meeting',
-        hi: 'पहली मुलाकात',
+        en: 'Our First Meeting',
+        hi: 'हमारी पहली मुलाकात',
       },
       subtitle: {
         en: 'Jaipur Literary Courtyard',
@@ -168,8 +171,10 @@ export const weddingData = {
     },
     {
       id: 'first-conversation',
-      year: '2023',
-      image: candleAndFlowers,
+      year: 'Chapter II · 2023',
+      backdrop: wideSangeet,
+      leftImage: candleAndFlowers,
+      rightImage: roseCandleDecor,
       title: {
         en: 'The First Conversation',
         hi: 'पहली बातचीत',
@@ -184,26 +189,30 @@ export const weddingData = {
       },
     },
     {
-      id: 'beginning',
-      year: '2024',
-      image: romanticCouple,
+      id: 'falling-in-love',
+      year: 'Chapter III · 2024',
+      backdrop: wideCouple,
+      leftImage: romanticCouple,
+      rightImage: wideMehendi,
       title: {
-        en: 'The Beginning',
-        hi: 'खूबसूरत शुरुआत',
+        en: 'Falling in Love',
+        hi: 'प्रेम का अनुराग',
       },
       subtitle: {
         en: 'Two Worlds Harmonized',
         hi: 'दो संसारों का मिलन',
       },
       text: {
-        en: 'Across seasons of travel, family festivals, and handwritten letters, friendship blossomed softly into an unspoken promise of home.',
-        hi: 'त्योहारों, यात्राओं और अनगिनत यादों के बीच हमारी मित्रता धीरे-धीरे जीवन भर के खूबसूरत रिश्ते में बदल गई।',
+        en: 'Across seasons of travel, family festivals, and handwritten letters, quiet friendship blossomed into an unmistakable devotion that felt like home.',
+        hi: 'त्योहारों, यात्राओं और अनगिनत यादों के बीच हमारी मित्रता धीरे-धीरे जीवन भर के खूबसूरत अनुराग में बदल गई।',
       },
     },
     {
-      id: 'proposal',
-      year: '2025',
-      image: palaceGazebo,
+      id: 'the-proposal',
+      year: 'Chapter IV · 2025',
+      backdrop: wideEngagement,
+      leftImage: palaceGazebo,
+      rightImage: wideEngagement,
       title: {
         en: 'The Proposal',
         hi: 'जीवन भर का प्रस्ताव',
@@ -218,12 +227,14 @@ export const weddingData = {
       },
     },
     {
-      id: 'forever-together',
-      year: '2027',
-      image: royalElephant,
+      id: 'together-forever',
+      year: 'Chapter V · 2027',
+      backdrop: wideFamily,
+      leftImage: weddingFireRitual,
+      rightImage: floralMandap,
       title: {
-        en: 'Forever Together',
-        hi: 'सदा के साथ की शुरुआत',
+        en: 'Together Forever',
+        hi: 'सदा के लिए साथ',
       },
       subtitle: {
         en: 'Our Royal Celebration',
@@ -232,6 +243,72 @@ export const weddingData = {
       text: {
         en: 'Now, surrounded by our dearest families and friends, we step toward the sacred fire to begin our greatest chapter yet.',
         hi: 'अब अपने प्रिय परिवारों और मित्रों के आशीर्वाद के साथ हम पवित्र अग्नि के समक्ष नए जीवन की शुरुआत करने जा रहे हैं।',
+      },
+    },
+  ],
+
+  loveLetter: {
+    prompt: {
+      en: 'Click the Golden Seal to Read Our Letter',
+      hi: 'हमारा प्रेम पत्र पढ़ने के लिए स्वर्ण मुहर पर क्लिक करें',
+    },
+    closePrompt: {
+      en: 'Fold Letter',
+      hi: 'पत्र बंद करें',
+    },
+    salutation: {
+      en: 'Dearest Family & Friends,',
+      hi: 'प्रिय परिवार एवं मित्रगण,',
+    },
+    body: {
+      en: 'Every glance, every shared monsoon evening, and every whispered prayer has led us to this sacred courtyard in Udaipur. What began as a chance moment beneath sandstone arches grew into a love blessed by two wonderful families. Thank you for walking beside us as our forever begins.',
+      hi: 'हर मुस्कान, हर साथ बिताई शाम और बड़ों का हर आशीर्वाद हमें उदयपुर के इस पावन आँगन तक ले आया है। बलुआ पत्थर के मेहराबों के नीचे शुरू हुई एक छोटी सी बात आज दो परिवारों के संगम का उत्सव बन गई है। हमारे सदा के सफ़र में शामिल होने के लिए हृदय से धन्यवाद।',
+    },
+    signOff: {
+      en: 'With endless love & gratitude,',
+      hi: 'असीम प्रेम एवं कृतज्ञता सहित,',
+    },
+  },
+
+  storyPolaroids: [
+    {
+      id: 'pol-1',
+      image: wideCouple,
+      date: 'Nov 2023',
+      frontTitle: { en: 'Under Amber Arches', hi: 'सुनहरे मेहराबों के नीचे' },
+      backNote: {
+        en: 'Where we realized four hours felt like four minutes.',
+        hi: 'जहाँ चार घंटे पल भर जैसे बीत गए।',
+      },
+    },
+    {
+      id: 'pol-2',
+      image: wideEngagement,
+      date: 'Oct 2025',
+      frontTitle: { en: 'The Golden Promise', hi: 'स्वर्णिम वचन' },
+      backNote: {
+        en: 'Two rings, rose petals, and one heartfelt "Yes."',
+        hi: 'दो अंगूठियाँ, गुलाब की पंखुड़ियाँ और एक प्यारी सी "हाँ"।',
+      },
+    },
+    {
+      id: 'pol-3',
+      image: wideHaldi,
+      date: 'Feb 2027',
+      frontTitle: { en: 'Marigold Mornings', hi: 'गेंदे की सुनहरी सुबह' },
+      backNote: {
+        en: 'Dancing into our wedding week surrounded by family.',
+        hi: 'परिवार के संग उत्सव की मधुर शुरुआत।',
+      },
+    },
+    {
+      id: 'pol-4',
+      image: wideFamily,
+      date: 'Forever',
+      frontTitle: { en: 'Shower of Blessings', hi: 'आशीर्वाद की वर्षा' },
+      backNote: {
+        en: 'Two families united as one joyful story.',
+        hi: 'दो परिवारों का एक आनंदमय मिलन।',
       },
     },
   ],
@@ -523,9 +600,12 @@ export const translations = {
       connectorSub: 'एक नई शुरुआत, सात जन्मों का साथ।',
     },
     story: {
-      eyebrow: '3D Chronicles of Love',
-      heading: 'Our Love Story',
-      lead: 'Move through five chapters of serendipity, devotion, and timeless romance.',
+      eyebrow: 'A Royal Fairytale',
+      heading: 'Every Love Story Has a Beginning...',
+      lead: 'Scroll through five chapters of destiny, devotion, and timeless romance.',
+      polaroidHeading: 'Floating Polaroid Memories',
+      polaroidHint: 'Hover or tap a Polaroid to flip the memory',
+      finaleLine: 'Two Souls, One Beautiful Journey, Forever Begins Here.',
     },
     events: {
       eyebrow: 'Immersive Celebrations',
@@ -631,9 +711,12 @@ export const translations = {
       connectorSub: 'एक नई शुरुआत, सात जन्मों का साथ।',
     },
     story: {
-      eyebrow: 'प्रेम की त्रि-आयामी गाथा',
-      heading: 'हमारी प्रेम कहानी',
-      lead: 'पहली मुलाकात से जीवन भर के पावन वचन तक की पाँच खूबसूरत झलकियाँ।',
+      eyebrow: 'एक शाही प्रेम गाथा',
+      heading: 'हर प्रेम कहानी की एक शुरुआत होती है...',
+      lead: 'भाग्य, समर्पण और अनंत प्रेम के पाँच पावन अध्यायों का सफ़र।',
+      polaroidHeading: 'अनमोल यादों के पल',
+      polaroidHint: 'याद पढ़ने के लिए तस्वीर पर टैप करें',
+      finaleLine: 'दो आत्माएँ, एक खूबसूरत सफ़र, सदा का साथ यहीं से शुरू होता है।',
     },
     events: {
       eyebrow: 'भव्य उत्सव श्रृंखला',

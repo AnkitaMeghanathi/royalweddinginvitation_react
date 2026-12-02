@@ -72,6 +72,7 @@ export default function Particles3DOverlay() {
         dpr={[1, 1.5]}
         camera={{ position: [0, 2, 12], fov: 45 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+        style={{ pointerEvents: 'none' }}
       >
         <SoftPetals3D count={44} />
       </Canvas>

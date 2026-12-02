@@ -1,9 +1,13 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { FALLBACK_IMAGE } from '../data/weddingData'
 
 export function RoyalImage({ src, fallback = FALLBACK_IMAGE, alt, className = '', eager = false }) {
   const [imgSrc, setImgSrc] = useState(src)
   const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    setImgSrc(src)
+  }, [src])
 
   return (
     <img
