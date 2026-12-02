@@ -48,13 +48,24 @@ export default function Gallery({ language, t }) {
 
   useEffect(() => {
     if (activeIndex === null) return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setActiveIndex(null)
-      if (e.key === 'ArrowRight') stepLightbox(1)
-      if (e.key === 'ArrowLeft') stepLightbox(-1)
+      if (e.key === 'ArrowRight') {
+        setActiveIndex((prev) => (prev === null ? null : (prev + 1) % exhibitionCards.length))
+      }
+      if (e.key === 'ArrowLeft') {
+        setActiveIndex((prev) =>
+          prev === null ? null : (prev - 1 + exhibitionCards.length) % exhibitionCards.length,
+        )
+      }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [activeIndex, exhibitionCards.length])
 
   useLayoutEffect(() => {
@@ -208,13 +219,27 @@ export default function Gallery({ language, t }) {
         )
       })
 
-      ScrollTrigger.create({
+      let triggered = false
+      const playOnce = () => {
+        if (triggered) return
+        triggered = true
+        tl.play()
+      }
+
+      const st = ScrollTrigger.create({
         trigger: sectionRef.current,
         start: 'top 85%',
         once: true,
-        onEnter: () => tl.play(),
-        onEnterBack: () => tl.play(),
+        onEnter: playOnce,
+        onEnterBack: playOnce,
       })
+
+      if (
+        st.progress > 0 ||
+        (sectionRef.current && sectionRef.current.getBoundingClientRect().top < window.innerHeight * 0.9)
+      ) {
+        playOnce()
+      }
 
       ScrollTrigger.refresh()
     }, stageRef)

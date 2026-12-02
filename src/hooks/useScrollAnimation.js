@@ -11,7 +11,7 @@ export function useScrollAnimation() {
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
-        gsap.fromTo(
+        const tween = gsap.fromTo(
           el,
           { y: 28, opacity: 0 },
           {
@@ -19,13 +19,25 @@ export function useScrollAnimation() {
             opacity: 1,
             duration: 0.9,
             ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            paused: true,
           },
         )
+
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+          onEnter: () => tween.play(),
+          onEnterBack: () => tween.play(),
+        })
+
+        if (st.progress > 0 || el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          tween.progress(1)
+        }
       })
 
       gsap.utils.toArray('[data-clip-reveal]').forEach((el) => {
-        gsap.fromTo(
+        const tween = gsap.fromTo(
           el,
           { clipPath: 'inset(6% 0% 6% 0%)', opacity: 0.45 },
           {
@@ -33,9 +45,21 @@ export function useScrollAnimation() {
             opacity: 1,
             duration: 1.0,
             ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+            paused: true,
           },
         )
+
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => tween.play(),
+          onEnterBack: () => tween.play(),
+        })
+
+        if (st.progress > 0 || el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          tween.progress(1)
+        }
       })
 
       // Ram Mandir gentle cinematic push-in on initial scroll
@@ -91,6 +115,12 @@ export function useScrollAnimation() {
       })
     })
 
-    return () => ctx.revert()
+    const onLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onLoad, { passive: true })
+
+    return () => {
+      window.removeEventListener('load', onLoad)
+      ctx.revert()
+    }
   }, [])
 }

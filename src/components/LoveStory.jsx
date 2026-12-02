@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { MailOpen, RotateCw, Sparkles, X } from 'lucide-react'
 import gsap from 'gsap'
@@ -51,19 +51,27 @@ function PolaroidFlipCard({ item, language, index }) {
 
 function GoldenEnvelope3D({ language }) {
   const [phase, setPhase] = useState('closed') // 'closed' | 'breaking' | 'open'
+  const breakTimerRef = useRef(null)
   const letter = weddingData.loveLetter
   const isOpen = phase === 'open'
   const isBreaking = phase === 'breaking' || phase === 'open'
 
+  useEffect(() => {
+    return () => {
+      if (breakTimerRef.current) window.clearTimeout(breakTimerRef.current)
+    }
+  }, [])
+
   const handleOpen = () => {
     if (phase !== 'closed') return
     setPhase('breaking')
-    window.setTimeout(() => {
+    breakTimerRef.current = window.setTimeout(() => {
       setPhase('open')
     }, 340)
   }
 
   const handleClose = () => {
+    if (breakTimerRef.current) window.clearTimeout(breakTimerRef.current)
     setPhase('closed')
   }
 
@@ -140,6 +148,20 @@ function GoldenEnvelope3D({ language }) {
 export default function LoveStory({ language, t }) {
   const sectionRef = useRef(null)
   const [storyPhoto, setStoryPhoto] = useState(null)
+
+  useEffect(() => {
+    if (!storyPhoto) return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setStoryPhoto(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [storyPhoto])
 
   useLayoutEffect(() => {
     const sectionEl = sectionRef.current
@@ -294,7 +316,7 @@ export default function LoveStory({ language, t }) {
       <div className="story-chapters-reel">
         {weddingData.loveStory.map((chapter, idx) => (
           <article key={chapter.id} className="story-chapter-cinema">
-            <div className="story-chapter-backdrop-wrap">
+            <div className="story-chapter-backdrop-wrap" data-chapter-bg>
               <RoyalImage
                 src={chapter.backdrop}
                 fallback={weddingData.loveStoryBackdrop}

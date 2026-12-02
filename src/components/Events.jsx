@@ -140,6 +140,7 @@ export default function Events({ language, t }) {
             if (card) gsap.set(card, { clearProps: 'all' })
           })
           setSettled(true)
+          window.requestAnimationFrame(() => ScrollTrigger.refresh())
         },
       })
 
@@ -203,13 +204,24 @@ export default function Events({ language, t }) {
         )
       })
 
-      ScrollTrigger.create({
+      let triggered = false
+      const playOnce = () => {
+        if (triggered) return
+        triggered = true
+        tl.play()
+      }
+
+      const st = ScrollTrigger.create({
         trigger: sectionEl,
         start: 'top 85%',
         once: true,
-        onEnter: () => tl.play(),
-        onEnterBack: () => tl.play(),
+        onEnter: playOnce,
+        onEnterBack: playOnce,
       })
+
+      if (st.progress > 0 || sectionEl.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        playOnce()
+      }
 
       ScrollTrigger.refresh()
     }, stageRef)
